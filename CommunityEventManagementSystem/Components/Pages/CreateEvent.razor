@@ -1,0 +1,83 @@
+﻿@page "/createevent"
+
+
+@using CommunityEventManagementSystem.Data.Models
+@using CommunityEventManagementSystem.Services;
+
+@inject EventService EventService
+
+
+<h3>Create Event</h3>
+
+
+<input class="form-control"
+       placeholder="Event Name"
+       @bind="eventModel.EventName" />
+
+
+<br />
+
+
+<input type="date"
+       class="form-control"
+       @bind="eventModel.EventDate" />
+
+
+<br />
+
+
+<input type="timespan"
+       class="form-control"
+       @bind="eventModel.EventTime" />
+
+
+<br />
+
+
+<textarea class="form-control"
+          placeholder="Description"
+          @bind="eventModel.Description">
+
+</textarea>
+
+
+<br />
+
+
+<button class="btn btn-success"
+        @onclick="Save">
+
+    Save
+
+</button>
+
+
+
+
+@code {
+
+
+    Event eventModel = new();
+
+
+
+    [Inject]
+
+    NavigationManager Navigation { get; set; } = default!;
+
+
+
+    void Save()
+    {
+
+
+        EventService.Add(eventModel);
+
+
+        Navigation.NavigateTo("/events");
+
+
+    }
+
+
+}

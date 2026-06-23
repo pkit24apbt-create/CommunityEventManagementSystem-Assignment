@@ -1,0 +1,119 @@
+﻿@page "/editevent/{id:int}"
+
+
+@using CommunityEventManagementSystem.Data.Models
+@using CommunityEventManagementSystem.Services;
+
+@inject EventService EventService
+
+
+<h3>Edit Event</h3>
+
+
+@if (eventModel == null)
+{
+
+    <p>Loading...</p>
+
+}
+else
+{
+
+
+    <input class="form-control"
+           @bind="eventModel.EventName" />
+
+
+    <br />
+
+
+    <input type="date"
+           class="form-control"
+           @bind="eventModel.EventDate" />
+
+
+    <br />
+
+
+    <textarea class="form-control"
+              @bind="eventModel.Description">
+
+</textarea>
+
+
+    <br />
+
+
+    <button class="btn btn-primary"
+            @onclick="Update">
+
+        Update
+
+    </button>
+
+
+}
+
+
+
+@code {
+
+
+    [Parameter]
+
+    public int id { get; set; }
+
+
+
+    Event? eventModel;
+
+
+
+    protected override void OnInitialized()
+    {
+
+        eventModel =
+        EventService.GetByID(id);
+
+    }
+
+
+
+    [Inject]
+
+    NavigationManager Navigation { get; set; } = default!;
+
+
+
+
+    void Update()
+    {
+
+
+        if (eventModel != null)
+        {
+
+            EventService.Update(
+
+            eventModel.EventId,
+
+            eventModel.EventName,
+
+            eventModel.EventDate,
+
+            eventModel.EventTime,
+
+            eventModel.Description
+
+            );
+
+
+            Navigation.NavigateTo("/events");
+
+
+        }
+
+    }
+
+
+}

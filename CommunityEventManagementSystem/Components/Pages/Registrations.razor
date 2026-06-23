@@ -1,0 +1,128 @@
+﻿@page "/registrations"
+
+
+@using CommunityEventManagementSystem.Data.Models
+@using CommunityEventManagementSystem.Services;
+
+@inject RegistrationService RegistrationService
+
+
+
+<h3>Registrations</h3>
+
+
+<a href="/create-registration"
+   class="btn btn-primary">
+
+    Register Participant
+
+</a>
+
+
+
+<br />
+<br />
+
+
+
+<table class="table">
+
+
+    <thead>
+
+        <tr>
+
+            <th>Event</th>
+
+            <th>Participant</th>
+
+            <th>Date</th>
+
+            <th></th>
+
+        </tr>
+
+
+    </thead>
+
+
+    <tbody>
+
+
+        @foreach (var item in registrations)
+        {
+
+            <tr>
+
+
+                <td>
+                    @item.Event?.EventName
+                </td>
+
+
+                <td>
+                    @item.Participant?.Name
+                </td>
+
+
+                <td>
+                    @item.RegistrationDate
+                </td>
+
+
+                <td>
+
+
+                    <button class="btn btn-danger"
+                            @onclick="() => Delete(item.RegistrationId)">
+
+                        Delete
+
+                    </button>
+
+
+                </td>
+
+
+            </tr>
+
+        }
+
+
+    </tbody>
+
+
+</table>
+
+
+
+
+@code {
+
+
+    List<Registration> registrations = new();
+
+
+
+    protected override void OnInitialized()
+    {
+
+        registrations =
+        RegistrationService.GetList();
+
+    }
+
+
+
+    void Delete(int id)
+    {
+
+        RegistrationService.Delete(id);
+
+        registrations =
+        RegistrationService.GetList();
+
+    }
+
+
+}

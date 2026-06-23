@@ -1,0 +1,91 @@
+﻿@page "/edit-activity/{id:int}"
+
+
+@using CommunityEventManagementSystem.Data.Models
+@using CommunityEventManagementSystem.Services;
+
+@inject ActivityService ActivityService
+
+
+
+<h3>Edit Activity</h3>
+
+
+
+@if (activity != null)
+{
+
+
+    <input class="form-control"
+           @bind="activity.ActivityName" />
+
+
+    <br />
+
+
+    <textarea class="form-control"
+              @bind="activity.Description">
+
+</textarea>
+
+
+    <br />
+
+
+    <button class="btn btn-primary"
+            @onclick="Update">
+
+        Update
+
+    </button>
+
+
+}
+
+
+
+@code {
+
+
+    [Parameter]
+
+    public int id { get; set; }
+
+
+
+    Activity? activity;
+
+
+
+    protected override void OnInitialized()
+    {
+
+        activity =
+        ActivityService.GetByID(id);
+
+    }
+
+
+
+    void Update()
+    {
+
+        if (activity != null)
+        {
+
+            ActivityService.Update(activity);
+
+            Navigation.NavigateTo("/activities");
+
+        }
+
+    }
+
+
+
+    [Inject]
+
+    NavigationManager Navigation { get; set; } = default!;
+
+
+}

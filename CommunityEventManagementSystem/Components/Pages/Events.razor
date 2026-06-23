@@ -1,0 +1,133 @@
+﻿@page "/events"
+
+@using CommunityEventManagementSystem.Data.Models
+@using CommunityEventManagementSystem.Services;
+@inject EventService EventService
+
+
+<h3>Community Events</h3>
+
+
+<a class="btn btn-primary"
+   href="/create-event">
+
+    Add Event
+
+</a>
+
+
+<br />
+<br />
+
+
+@if (events == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+
+    <table class="table">
+
+        <thead>
+
+            <tr>
+
+                <th>Name</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Description</th>
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+
+            @foreach (var item in events)
+            {
+
+                <tr>
+
+                    <td>
+                        @item.EventName
+                    </td>
+
+
+                    <td>
+                        @item.EventDate.ToShortDateString()
+                    </td>
+
+
+                    <td>
+                        @item.EventTime
+                    </td>
+
+
+                    <td>
+                        @item.Description
+                    </td>
+
+
+                    <td>
+
+                        <a class="btn btn-warning"
+                           href="/edit-event/@item.EventId">
+
+                            Edit
+
+                        </a>
+
+
+                        <button class="btn btn-danger"
+                                @onclick="() => Delete(item.EventId)">
+
+                            Delete
+
+                        </button>
+
+
+                    </td>
+
+
+                </tr>
+
+            }
+
+        </tbody>
+
+    </table>
+
+}
+
+
+
+@code {
+
+
+    List<Event>? events;
+
+
+    protected override void OnInitialized()
+    {
+
+        events = EventService.GetList();
+
+    }
+
+
+
+    void Delete(int id)
+    {
+
+        EventService.Delete(id);
+
+        events = EventService.GetList();
+
+    }
+
+
+}

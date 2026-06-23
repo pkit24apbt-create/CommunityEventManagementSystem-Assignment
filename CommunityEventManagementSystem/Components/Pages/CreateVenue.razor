@@ -1,0 +1,72 @@
+﻿@page "/createvenue"
+
+
+@using CommunityEventManagementSystem.Data.Models
+@using CommunityEventManagementSystem.Services;
+
+@inject VenueService VenueService
+
+
+<h3>Create Venue</h3>
+
+
+
+<input class="form-control"
+       placeholder="Venue Name"
+       @bind="venue.VenueName" />
+
+
+<br />
+
+
+<input class="form-control"
+       placeholder="Address"
+       @bind="venue.Address" />
+
+
+<br />
+
+
+<input class="form-control"
+       type="number"
+       placeholder="Capacity"
+       @bind="venue.Capacity" />
+
+
+<br />
+
+
+<button class="btn btn-success"
+        @onclick="Save">
+
+    Save
+
+</button>
+
+
+
+@code {
+
+
+    Venue venue = new();
+
+
+
+    [Inject]
+
+    NavigationManager Navigation { get; set; } = default!;
+
+
+
+    void Save()
+    {
+
+        VenueService.Add(venue);
+
+
+        Navigation.NavigateTo("/venues");
+
+    }
+
+
+}

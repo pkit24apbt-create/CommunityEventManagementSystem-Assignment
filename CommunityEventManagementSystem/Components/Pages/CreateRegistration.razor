@@ -1,0 +1,64 @@
+﻿@page "/createregistration"
+
+
+@using CommunityEventManagementSystem.Data.Models
+@using CommunityEventManagementSystem.Services;
+
+@inject RegistrationService RegistrationService
+
+
+<h3>Register Participant</h3>
+
+
+
+<input class="form-control"
+       placeholder="Event ID"
+       @bind="registration.EventId" />
+
+
+<br />
+
+
+<input class="form-control"
+       placeholder="Participant ID"
+       @bind="registration.ParticipantId" />
+
+
+<br />
+
+
+<button class="btn btn-success"
+        @onclick="Save">
+
+    Register
+
+</button>
+
+
+
+
+@code {
+
+
+    Registration registration = new();
+
+
+
+    [Inject]
+
+    NavigationManager Navigation { get; set; } = default!;
+
+
+
+    void Save()
+    {
+
+        RegistrationService.Add(registration);
+
+
+        Navigation.NavigateTo("/registrations");
+
+    }
+
+
+}

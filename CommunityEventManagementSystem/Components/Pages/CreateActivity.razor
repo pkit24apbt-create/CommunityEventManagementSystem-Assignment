@@ -1,0 +1,66 @@
+﻿@page "/createactivity"
+
+
+@using CommunityEventManagementSystem.Data.Models
+@using CommunityEventManagementSystem.Services;
+
+@inject ActivityService ActivityService
+
+
+
+<h3>Create Activity</h3>
+
+
+<input class="form-control"
+       placeholder="Activity Name"
+       @bind="activity.ActivityName" />
+
+
+<br />
+
+
+<textarea class="form-control"
+          placeholder="Description"
+          @bind="activity.Description">
+
+</textarea>
+
+
+<br />
+
+
+<button class="btn btn-success"
+        @onclick="Save">
+
+    Save
+
+</button>
+
+
+
+
+@code {
+
+
+    Activity activity = new();
+
+
+
+    [Inject]
+
+    NavigationManager Navigation { get; set; } = default!;
+
+
+
+    void Save()
+    {
+
+        ActivityService.Add(activity);
+
+
+        Navigation.NavigateTo("/activities");
+
+    }
+
+
+}

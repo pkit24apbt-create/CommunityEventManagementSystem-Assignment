@@ -1,0 +1,139 @@
+﻿@page "/participants"
+
+@using CommunityEventManagementSystem.Data.Models
+@using CommunityEventManagementSystem.Services
+
+@inject ParticipantService ParticipantService
+
+
+<h3>Participants Management</h3>
+
+
+<a class="btn btn-primary"
+   href="/create-participant">
+
+    Add Participant
+
+</a>
+
+
+<br />
+<br />
+
+
+@if (participants == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+
+    <table class="table table-bordered">
+
+
+        <thead>
+
+            <tr>
+
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+
+            @foreach (var item in participants)
+            {
+
+                <tr>
+
+
+                    <td>
+                        @item.Name
+                    </td>
+
+
+                    <td>
+                        @item.Email
+                    </td>
+
+
+                    <td>
+                        @item.PhoneNumber
+                    </td>
+
+
+
+                    <td>
+
+
+                        <a class="btn btn-warning"
+                           href="/edit-participant/@item.ParticipantId">
+
+                            Edit
+
+                        </a>
+
+
+                        <button class="btn btn-danger"
+                                @onclick="() => Delete(item.ParticipantId)">
+
+                            Delete
+
+                        </button>
+
+
+                    </td>
+
+
+                </tr>
+
+
+            }
+
+
+        </tbody>
+
+
+    </table>
+
+
+}
+
+
+
+@code {
+
+
+    List<Participant>? participants;
+
+
+
+    protected override void OnInitialized()
+    {
+
+        participants = ParticipantService.GetList();
+
+    }
+
+
+
+    void Delete(int id)
+    {
+
+        ParticipantService.Delete(id);
+
+
+        participants = ParticipantService.GetList();
+
+    }
+
+
+
+}

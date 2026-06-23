@@ -1,0 +1,75 @@
+﻿@page "/createparticipant"
+
+
+@using CommunityEventManagementSystem.Data.Models
+@using CommunityEventManagementSystem.Services
+
+
+@inject ParticipantService ParticipantService
+
+
+<h3>Create Participant</h3>
+
+
+
+<input class="form-control"
+       placeholder="Participant Name"
+       @bind="participant.Name" />
+
+
+<br />
+
+
+<input class="form-control"
+       placeholder="Email"
+       @bind="participant.Email" />
+
+
+<br />
+
+
+<input class="form-control"
+       placeholder="Phone Number"
+       @bind="participant.PhoneNumber" />
+
+
+<br />
+
+
+<button class="btn btn-success"
+        @onclick="Save">
+
+    Save
+
+</button>
+
+
+
+
+@code {
+
+
+    Participant participant = new();
+
+
+
+    [Inject]
+
+    NavigationManager Navigation { get; set; } = default!;
+
+
+
+    void Save()
+    {
+
+
+        ParticipantService.Add(participant);
+
+
+        Navigation.NavigateTo("/participants");
+
+
+    }
+
+
+}

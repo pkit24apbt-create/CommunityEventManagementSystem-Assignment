@@ -1,0 +1,124 @@
+﻿@page "/activities"
+@using CommunityEventManagementSystem.Data.Models
+@using CommunityEventManagementSystem.Services;
+
+@inject ActivityService ActivityService
+
+
+<h3>Activities</h3>
+
+
+<a href="/create-activity"
+   class="btn btn-primary">
+
+    Add Activity
+
+</a>
+
+
+<br />
+<br />
+
+
+
+<table class="table">
+
+
+    <thead>
+
+        <tr>
+
+            <th>Name</th>
+
+            <th>Description</th>
+
+            <th></th>
+
+        </tr>
+
+
+    </thead>
+
+
+    <tbody>
+
+
+        @foreach (var item in activities)
+        {
+
+            <tr>
+
+                <td>
+                    @item.ActivityName
+                </td>
+
+
+                <td>
+                    @item.Description
+                </td>
+
+
+                <td>
+
+
+                    <a class="btn btn-warning"
+                       href="/edit-activity/@item.ActivityId">
+
+                        Edit
+
+                    </a>
+
+
+                    <button class="btn btn-danger"
+                            @onclick="() => Delete(item.ActivityId)">
+
+                        Delete
+
+                    </button>
+
+
+                </td>
+
+
+            </tr>
+
+
+        }
+
+    </tbody>
+
+
+</table>
+
+
+
+
+@code {
+
+
+    List<Activity> activities = new();
+
+
+
+    protected override void OnInitialized()
+    {
+
+        activities =
+        ActivityService.GetList();
+
+    }
+
+
+
+    void Delete(int id)
+    {
+
+        ActivityService.Delete(id);
+
+        activities =
+        ActivityService.GetList();
+
+    }
+
+
+}

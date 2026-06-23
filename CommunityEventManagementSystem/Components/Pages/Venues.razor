@@ -1,0 +1,120 @@
+﻿@page "/venues"
+
+@using CommunityEventManagementSystem.Data.Models
+@using CommunityEventManagementSystem.Services;
+@inject VenueService VenueService
+
+
+<h3>Venues</h3>
+
+
+<a class="btn btn-primary"
+   href="/create-venue">
+
+    Add Venue
+
+</a>
+
+
+<br />
+<br />
+
+
+<table class="table">
+
+    <thead>
+
+        <tr>
+
+            <th>Name</th>
+            <th>Address</th>
+            <th>Capacity</th>
+            <th>Action</th>
+
+        </tr>
+
+    </thead>
+
+
+    <tbody>
+
+
+        @foreach (var item in venues)
+        {
+
+            <tr>
+
+                <td>
+                    @item.VenueName
+                </td>
+
+
+                <td>
+                    @item.Address
+                </td>
+
+
+                <td>
+                    @item.Capacity
+                </td>
+
+
+
+                <td>
+
+                    <a class="btn btn-warning"
+                       href="/edit-venue/@item.VenueId">
+
+                        Edit
+
+                    </a>
+
+
+                    <button class="btn btn-danger"
+                            @onclick="() => Delete(item.VenueId)">
+
+                        Delete
+
+                    </button>
+
+
+                </td>
+
+
+            </tr>
+
+        }
+
+    </tbody>
+
+</table>
+
+
+
+@code {
+
+
+    List<Venue> venues = new();
+
+
+
+    protected override void OnInitialized()
+    {
+
+        venues = VenueService.GetList();
+
+    }
+
+
+
+    void Delete(int id)
+    {
+
+        VenueService.Delete(id);
+
+        venues = VenueService.GetList();
+
+    }
+
+
+}

@@ -1,0 +1,94 @@
+﻿@page "/edit-venue/{id:int}"
+
+
+@using CommunityEventManagementSystem.Data.Models
+@using CommunityEventManagementSystem.Services;
+
+@inject VenueService VenueService
+
+
+<h3>Edit Venue</h3>
+
+
+
+@if (venue != null)
+{
+
+
+    <input class="form-control"
+           @bind="venue.VenueName" />
+
+
+    <br />
+
+
+    <input class="form-control"
+           @bind="venue.Address" />
+
+
+    <br />
+
+
+    <input class="form-control"
+           @bind="venue.Capacity" />
+
+
+    <br />
+
+
+    <button class="btn btn-primary"
+            @onclick="Update">
+
+        Update
+
+    </button>
+
+
+}
+
+
+
+@code {
+
+
+    [Parameter]
+
+    public int id { get; set; }
+
+
+
+    Venue? venue;
+
+
+
+    protected override void OnInitialized()
+    {
+
+        venue = VenueService.GetByID(id);
+
+    }
+
+
+
+    void Update()
+    {
+
+        if (venue != null)
+        {
+
+            VenueService.Update(venue);
+
+            Navigation.NavigateTo("/venues");
+
+        }
+
+    }
+
+
+
+    [Inject]
+
+    NavigationManager Navigation { get; set; } = default!;
+
+
+}

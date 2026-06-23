@@ -1,0 +1,107 @@
+﻿@page "/editparticipant/{id:int}"
+
+@using CommunityEventManagementSystem.Data.Models
+@using CommunityEventManagementSystem.Services
+
+
+@inject ParticipantService ParticipantService
+
+
+
+<h3>Edit Participant</h3>
+
+
+
+@if (participant == null)
+{
+
+    <p>Loading...</p>
+
+}
+else
+{
+
+
+    <input class="form-control"
+           @bind="participant.Name" />
+
+
+    <br />
+
+
+    <input class="form-control"
+           @bind="participant.Email" />
+
+
+    <br />
+
+
+    <input class="form-control"
+           @bind="participant.PhoneNumber" />
+
+
+    <br />
+
+
+
+    <button class="btn btn-primary"
+            @onclick="Update">
+
+        Update
+
+    </button>
+
+
+}
+
+
+
+@code {
+
+
+    [Parameter]
+
+    public int id { get; set; }
+
+
+
+    Participant? participant;
+
+
+
+    protected override void OnInitialized()
+    {
+
+        participant =
+        ParticipantService.GetByID(id);
+
+    }
+
+
+
+    void Update()
+    {
+
+
+        if (participant != null)
+        {
+
+            ParticipantService.Update(participant);
+
+
+            Navigation.NavigateTo("/participants");
+
+        }
+
+
+    }
+
+
+
+    [Inject]
+
+    NavigationManager Navigation { get; set; } = default!;
+
+
+
+}
